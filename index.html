@@ -6,10 +6,6 @@
   <title>Shadow Motivation</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
     body {
       margin: 0;
       font-family: Arial, sans-serif;
@@ -19,18 +15,16 @@
     }
 
     .hero {
-      padding: 100px 20px 50px;
+      padding: 100px 20px 40px;
     }
 
     h1 {
       font-size: 50px;
-      margin: 0;
       color: #ff2d2d;
       text-shadow: 0 0 20px #ff2d2d;
     }
 
     p {
-      font-size: 18px;
       opacity: 0.8;
     }
 
@@ -44,38 +38,51 @@
       cursor: pointer;
       border-radius: 10px;
       box-shadow: 0 0 15px #ff2d2d;
-      transition: 0.2s;
     }
 
-    .btn:active {
-      transform: scale(0.95);
-    }
-
-    .container {
-      display: flex;
+    /* POPUP */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      padding: 40px 20px;
+      align-items: center;
     }
 
-    .card {
-      background: #111;
-      padding: 20px;
-      border-radius: 12px;
-      width: 250px;
-      border: 1px solid rgba(255,255,255,0.05);
+    .popup-content {
+      background: white;
+      color: black;
+      padding: 30px;
+      border-radius: 15px;
+      width: 300px;
+      text-align: center;
     }
 
-    .card h2 {
-      color: #ff2d2d;
-      margin-top: 0;
+    input {
+      width: 90%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
     }
 
-    footer {
-      padding: 20px;
-      opacity: 0.5;
-      font-size: 13px;
+    .send {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      background: #ff2d2d;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
     }
   </style>
 </head>
@@ -85,45 +92,55 @@
   <div class="hero">
     <h1>SHADOW MOTIVATION</h1>
     <p>Disziplin baut dein neues Level.</p>
-    <button class="btn" onclick="newQuote()">Neue Motivation</button>
+    <button class="btn" onclick="openPopup()">Neue Motivation</button>
+
+    <div class="result" id="result"></div>
   </div>
 
-  <div class="container">
-
-    <div class="card">
-      <h2>💪 Training</h2>
-      <p>Werde jeden Tag stärker mit einfachen Übungen.</p>
+  <!-- POPUP -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h3>Was brauchst du?</h3>
+      <p style="font-size:12px;">z.B. Training, Motivation, Fokus</p>
+      <input type="text" id="userInput" placeholder="Schreib hier..." />
+      <br/>
+      <button class="send" onclick="generateMotivation()">OK</button>
     </div>
-
-    <div class="card">
-      <h2>🧠 Mindset</h2>
-      <p>Disziplin ist wichtiger als Motivation.</p>
-    </div>
-
-    <div class="card">
-      <h2>🔥 Ziel</h2>
-      <p>Baue dein bestes Ich Schritt für Schritt auf.</p>
-    </div>
-
   </div>
-
-  <footer>
-    Shadow Motivation © 2026
-  </footer>
 
   <script>
-    function newQuote() {
-      const quotes = [
-        "Keine Ausreden.",
-        "Du wirst besser, wenn du dranbleibst.",
-        "Disziplin gewinnt.",
-        "Jeder Tag zählt.",
-        "Schmerz ist Wachstum.",
-        "Bleib fokussiert."
-      ];
+    function openPopup() {
+      document.getElementById("popup").style.display = "flex";
+    }
 
-      const random = Math.floor(Math.random() * quotes.length);
-      alert(quotes[random]);
+    function generateMotivation() {
+      let input = document.getElementById("userInput").value.toLowerCase();
+      let result = "";
+
+      if (input.includes("training")) {
+        result = "Trainiere heute, auch wenn du keine Lust hast. Stärke kommt durch Wiederholung.";
+      } 
+      else if (input.includes("motivation")) {
+        result = "Motivation kommt und geht – Disziplin bleibt.";
+      } 
+      else if (input.includes("fokus")) {
+        result = "Alles was dich ablenkt, bringt dich nicht weiter.";
+      } 
+      else {
+        result = "Bleib dran. Jeder kleine Schritt zählt.";
+      }
+
+      document.getElementById("result").innerText = result;
+      document.getElementById("popup").style.display = "none";
+      document.getElementById("userInput").value = "";
+    }
+
+    // Klick außerhalb schließt popup
+    window.onclick = function(event) {
+      let popup = document.getElementById("popup");
+      if (event.target === popup) {
+        popup.style.display = "none";
+      }
     }
   </script>
 
